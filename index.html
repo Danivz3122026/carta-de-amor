@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Un correo para ti 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:"Poppins",sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#fff);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+min-height:100vh;
+margin:0;
+text-align:center;
+color:#333;
+overflow-x:hidden;
+padding-top:40px;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.screen{
+display:none;
+animation:fadeIn .8s ease;
+width:90%;
+max-width:600px;
+}
+
+.active{
+display:block;
+}
+
+.main-img{
+width:280px;
+cursor:pointer;
+transition:transform .3s;
+}
+
+.main-img:hover{
+transform:scale(1.05);
+}
+
+/* carta */
+
+.card{
+background:white;
+padding:40px 60px;
+border-radius:10px;
+border:2px solid #ffd0df;
+max-width:850px;
+
+max-height:70vh;   /* altura máxima */
+overflow-y:auto;   /* scroll vertical */
+
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+margin-bottom:20px;
+}
+
+.card h3{
+font-family:'Dancing Script',cursive;
+font-size:2.3em;
+}
+
+.card p{
+font-family:'Dancing Script',cursive;
+font-size:1.35em;
+line-height:1.6;
+text-align:justify;
+}
+
+.return-btn{
+margin-top:15px;
+padding:10px 20px;
+font-size:1em;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#ff4f81;
+color:white;
+}
+
+.return-btn:hover{
+background:#ff2a66;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* corazones */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* pétalos */
+
+.petal{
+position:fixed;
+top:-20px;
+font-size:18px;
+animation:fall 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen active" id="screen1">
+<h2>Hola, te llegó un correo 💌</h2>
+<img src="https://i.pinimg.com/736x/ff/f5/09/fff50907173be3563c30d60e1baa6cbc.jpg" class="main-img" onclick="nextScreen(2)">
+</div>
+
+<div class="screen" id="screen2">
+<h2>Una cartita para ti</h2>
+<img src="https://i.pinimg.com/736x/08/8a/d8/088ad89bd98763783954b4aa5b957f89.jpg" class="main-img" onclick="nextScreen(3)">
+</div>
+
+<div class="screen" id="screen3">
+<h2>¡Ábrelo!</h2>
+<img src="https://i.pinimg.com/736x/0b/97/89/0b978918f0efa0174a6e72d67f2c442a.jpg" class="main-img" onclick="nextScreen(4)">
+</div>
+
+<div class="screen" id="screen4">
+<h2>¿Qué dirá?</h2>
+<img src="https://i.pinimg.com/736x/40/0d/cf/400dcf7b1230e9e6ca787fa30a66c924.jpg" class="main-img" onclick="nextScreen(5)">
+</div>
+
+<div class="screen" id="screen5">
+
+<div class="card">
+
+<h3>Mi amor,</h3>
+
+<p>¿Cómo podría empezar a decirte todo esto que he sentido por ti? 
+Conocerte fue una de las cosas más hermosas que me han pasado en la vida. 
+A veces me pongo a pensar en cómo te veía antes y en cómo te veo hoy, 
+y me doy cuenta de que ahora logro ver mucho más allá. Hoy puedo ver 
+lo que tus ojos apenas dejaban escapar: la persona sensible, hermosa 
+y frágil que eres.</p>
+
+<p>Con el tiempo he aprendido a conocer cada parte de ti, 
+tu forma de ser, tu manera de hablar, tu risa y esa forma 
+tan especial que tienes de hacer que mis días sean mejores. 
+A veces basta solo escucharte o verte sonreír para que todo 
+lo demás deje de importar.</p>
+
+<p>Lamentablemente hoy, en un día tan especial como este, 
+no pude regalarte una flor ni darte un beso. Pero quiero 
+que sepas que estas palabras salen desde lo más profundo 
+de mi corazón, porque cada día contigo tiene un valor 
+enorme para mí.</p>
+
+<p>Tu amor, tu voz, tu cariño y tus besos hacen que todo 
+sea más bonito. Eres esa persona que logra cambiar mis 
+días con solo una sonrisa, la que llena de calma mi 
+corazón y me recuerda lo bonito que es amar.</p>
+
+<p>Si hoy no pude darte un detalle con mis manos, al menos 
+quiero regalarte estas palabras para que recuerdes lo 
+importante y especial que eres para mí.</p>
+
+<p>Gracias por tu amor, por tu ternura y, sobre todo, 
+por tu felicidad, porque cuando tú eres feliz, 
+también lo soy yo.</p>
+
+<p>Con todo mi amor 💌</p>
+<p>Tu noviecito</p>
+
+</div>
+
+<button class="return-btn" onclick="nextScreen(1)">🔙 Regresar</button>
+
+</div>
+
+<script>
+
+function nextScreen(num){
+
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("screen"+num).classList.add("active");
+
+if(num===5){
+document.getElementById("musica").play();
+}
+
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+}
+
+function createPetal(){
+const petal=document.createElement("div");
+petal.classList.add("petal");
+petal.innerHTML="🌹";
+petal.style.left=Math.random()*100+"vw";
+document.body.appendChild(petal);
+setTimeout(()=>{petal.remove();},9000);
+}
+
+setInterval(createHeart,500);
+setInterval(createPetal,900);
+
+</script>
+
+</body>
+</html>
